@@ -1,0 +1,24 @@
+{{ define "main" }}
+  <section class="wash-hero">
+    <h1 class="wash-greeting">Science, curiosity, &amp; <em>small creative detours</em>.</h1>
+  </section>
+
+  <section class="prose">
+    {{ .Content }}
+  </section>
+
+  {{ $writing := where site.RegularPages "Section" "writing" }}
+  {{ if $writing }}
+  <section class="wash-recent">
+    <h2 class="wash-kicker">Recent writing</h2>
+    <div class="wash-list">
+      {{ range first 5 $writing }}
+      <a class="wash-card" href="{{ .RelPermalink }}">
+        <span class="wash-card-title">{{ .Title }}</span>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
+      </a>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+{{ end }}

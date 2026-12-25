@@ -1,0 +1,16 @@
+{{ define "main" }}
+  <article>
+    <header class="section-head">
+      <div class="kicker">{{ .Section | title }}{{ if not .Date.IsZero }} / {{ .Date.Format "2006.01.02" }}{{ end }}</div>
+      <h1>{{ .Title }}</h1>
+    </header>
+
+    <div class="prose">
+      {{ .Content }}
+    </div>
+
+    <div class="return-bar">
+      <a href="{{ printf "%s/" .Section | relURL }}">← All {{ .Section | title }}</a>
+    </div>
+  </article>
+{{ end }}

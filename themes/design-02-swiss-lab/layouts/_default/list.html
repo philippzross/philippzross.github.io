@@ -1,0 +1,24 @@
+{{ define "main" }}
+  <header class="section-head">
+    <div class="kicker">Section</div>
+    <h1>{{ .Title }}</h1>
+  </header>
+
+  {{ if .Content }}
+  <div class="prose">
+    {{ .Content }}
+  </div>
+  {{ end }}
+
+  {{ if .Pages }}
+  <section class="index-table">
+    {{ range .Pages.ByDate.Reverse }}
+    <a class="index-row" href="{{ .RelPermalink }}">
+      <span class="row-date">{{ if not .Date.IsZero }}{{ .Date.Format "2006.01.02" }}{{ else }}—{{ end }}</span>
+      <span class="row-title">{{ .Title }}</span>
+      <span class="row-arrow">→</span>
+    </a>
+    {{ end }}
+  </section>
+  {{ end }}
+{{ end }}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+</head>
+<body class="kind-{{ .Kind }} section-{{ .Section }}">
+  <div class="monograph">
+    <header class="masthead">
+      <a class="masthead-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+      <div class="masthead-rule" aria-hidden="true"></div>
+      <nav class="masthead-nav" aria-label="Sections">
+        {{ range site.Menus.main }}
+          {{- $active := or (eq $.RelPermalink (.URL | relURL)) (and (ne $.Section "") (eq $.Section (strings.Trim "/" .URL))) -}}
+          <a href="{{ .URL | relURL }}"{{ if $active }} class="is-active" aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{ end }}
+      </nav>
+    </header>
+
+    <main class="monograph-main">
+      {{ block "main" . }}{{ end }}
+    </main>
+
+    <footer class="colophon">
+      <div class="colophon-ornament" aria-hidden="true">✦</div>
+      <nav class="colophon-links" aria-label="External links">
+        {{ range site.Params.links }}
+          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+        {{ end }}
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{{ define "main" }}
+  <article class="margin-layout">
+    <div class="margin-note">
+      {{ if not .Date.IsZero }}{{ .Date.Format "2006-01-02" }}{{ else }}ENTRY{{ end }}
+    </div>
+    <div class="content-col">
+      <h1 class="nb-page-title">{{ .Title }}</h1>
+      <div class="prose">
+        {{ .Content }}
+      </div>
+      <p class="nb-back">
+        <a href="{{ printf "%s/" .Section | relURL }}">← return to {{ .Section }}</a>
+      </p>
+    </div>
+  </article>
+{{ end }}

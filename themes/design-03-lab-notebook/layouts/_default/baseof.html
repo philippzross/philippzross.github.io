@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+</head>
+<body class="kind-{{ .Kind }} section-{{ .Section }}">
+  <div class="top-dots" aria-hidden="true"></div>
+  <div class="notebook">
+    <header class="nb-header">
+      <div class="nb-brand-row">
+        <a class="nb-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+        <span class="nb-stamp">LAB NOTEBOOK / PERSONAL</span>
+      </div>
+      <nav class="nb-nav" aria-label="Sections">
+        {{ range site.Menus.main }}
+          {{- $active := or (eq $.RelPermalink (.URL | relURL)) (and (ne $.Section "") (eq $.Section (strings.Trim "/" .URL))) -}}
+          <a href="{{ .URL | relURL }}"{{ if $active }} class="is-active" aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{ end }}
+      </nav>
+    </header>
+
+    <main class="nb-main">
+      {{ block "main" . }}{{ end }}
+    </main>
+
+    <footer class="nb-footer">
+      <span class="nb-footer-label">LINKS</span>
+      <div class="nb-links">
+        {{ range site.Params.links }}
+          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+        {{ end }}
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

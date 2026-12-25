@@ -1,0 +1,26 @@
+{{ define "main" }}
+  <header class="chapter-header">
+    <h1>{{ .Title }}</h1>
+  </header>
+
+  {{ if .Content }}
+  <div class="prose">
+    {{ .Content }}
+  </div>
+  {{ end }}
+
+  {{ if .Pages }}
+  <section class="chapter-list">
+    <ul>
+      {{ range .Pages.ByDate.Reverse }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ if not .Date.IsZero }}
+        <span class="chapter-date">{{ .Date.Format "January 2, 2006" }}</span>
+        {{ end }}
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+{{ end }}

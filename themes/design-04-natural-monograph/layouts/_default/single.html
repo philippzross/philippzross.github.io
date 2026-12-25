@@ -1,0 +1,18 @@
+{{ define "main" }}
+  <article>
+    <header class="chapter-header">
+      <h1>{{ .Title }}</h1>
+      {{ if not .Date.IsZero }}
+      <p class="chapter-meta">{{ .Date.Format "January 2, 2006" }}</p>
+      {{ end }}
+    </header>
+
+    <div class="prose">
+      {{ .Content }}
+    </div>
+
+    <p class="return-link">
+      <a href="{{ printf "%s/" .Section | relURL }}">← Return to {{ .Section | title }}</a>
+    </p>
+  </article>
+{{ end }}

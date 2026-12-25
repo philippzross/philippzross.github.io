@@ -1,0 +1,21 @@
+{{ define "main" }}
+  <section class="prose">
+    {{ .Content }}
+  </section>
+
+  {{ $writing := where site.RegularPages "Section" "writing" }}
+  {{ if $writing }}
+  <section class="toc-block">
+    <h2 class="toc-title">Table of Notes</h2>
+    <ul class="toc-list">
+      {{ range first 5 $writing }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <span class="toc-dots" aria-hidden="true"></span>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+{{ end }}

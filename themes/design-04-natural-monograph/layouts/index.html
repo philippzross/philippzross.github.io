@@ -1,0 +1,20 @@
+{{ define "main" }}
+  <section class="prose home-prose">
+    {{ .Content }}
+  </section>
+
+  {{ $writing := where site.RegularPages "Section" "writing" }}
+  {{ if $writing }}
+  <section class="chapter-list">
+    <h2 class="chapter-heading">Recent Notes</h2>
+    <ul>
+      {{ range first 5 $writing }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <span class="chapter-date">{{ .Date.Format "January 2006" }}</span>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+{{ end }}
