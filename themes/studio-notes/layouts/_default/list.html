@@ -1,0 +1,24 @@
+{{ define "main" }}
+  <div class="margin-layout">
+    <div class="margin-note">SECTION</div>
+    <div class="content-col">
+      <h1 class="nb-page-title">{{ .Title }}</h1>
+      {{ if .Content }}
+      <div class="prose">
+        {{ .Content }}
+      </div>
+      {{ end }}
+
+      {{ if .Pages }}
+      <ul class="nb-list section-list">
+        {{ range .Pages.ByDate.Reverse }}
+        <li>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ if not .Date.IsZero }}{{ .Date.Format "2006-01-02" }}{{ else }}NOTE{{ end }}</time>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </li>
+        {{ end }}
+      </ul>
+      {{ end }}
+    </div>
+  </div>
+{{ end }}

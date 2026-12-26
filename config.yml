@@ -1,96 +1,52 @@
-baseURL: "https://www.philippzross.com" 
-title: Phil Ross, Ph.D.
-theme: PaperMod
+baseURL: "https://www.philippzross.com/"
+title: "Phil Ross"
+theme: "studio-notes"
 
-enableInlineShortcodes: true
 enableRobotsTXT: true
-
-taxonomies:
-    tag: tags
+disableKinds: ["taxonomy", "term"]
 
 menu:
-    main:
-        - name: Research
-          url: research/
-          weight: 4
-#        - name: Tags
-#          url: tags/
-#          weight: 4
-#        - name: Archive
-#          url: archive/
-#          weight: 4 
+  main:
+    - name: "Writing"
+      url: "writing/"
+      weight: 1
+    - name: "Research"
+      url: "research/"
+      weight: 2
+    - name: "Papers"
+      url: "papers/"
+      weight: 3
+    - name: "Books"
+      url: "books/"
+      weight: 4
+    - name: "Photos"
+      url: "photos/"
+      weight: 5
+    - name: "Other"
+      url: "other/"
+      weight: 6
 
 params:
-    description: ""
-    author: Phil Ross, Ph.D.
-    # googleAnalyticsID: "G-XXXXX"
-    DateFormat: "January 2006"
-    defaultTheme: light
-    hideFooter: false
-    disableThemeToggle: true
-    ShowShareButtons: false
-    ShowReadingTime: false
-    disableSpecial1stPost: true
-    disableAnchoredHeadings: true
-    ShowPostNavLinks: false
-    ShowBreadCrumbs: false
-    ShowCodeCopyButtons: true
-    ShowAllPagesInArchive: false
-    MainSections: ["research","tags","archive"]
-    ShowToc: false
-    disableScrollToTop: true
-    TocOpen: true
-    ShowWordCount: false
-    UseHugoToc: true
-    comments: false
-    math: true
-    profileMode:
-          enabled: true
-          title: Phil Ross, Ph.D.
-          subtitle: "I am a postdoctoral scientist in the Juan Mendoza Lab at the University of Chicago and with HHMI"
-          imageUrl: "D5-original.png"
-          imageWidth: 160
-          imageHeight: 160
-          buttons:
-            - name: Research
-              url: research/
-#            - name: Tags
-#              url: tags/
-#            - name: Archive
-#              url: archive/
-
-    socialIcons:
-        - name: CV
-          url: cv.pdf
-        - name: Email
-          url: mailto:philippzross@gmail.com
-        - name: Google Scholar
-          url: https://scholar.google.com/citations?user=cairIiQAAAAJ&hl=en
-        - name: GitHub
-          url: https://github.com/philippzross
-        - name: Twitter
-          url: https://x.com/philippzross
-        - name: Bluesky
-          url: https://bsky.app/profile/philippzross.com
-
-    assets:
-        disableScrollBarStyle: true
-    cover:
-        hiddenInList: false
-        hiddenInSingle: true
-    label:
-      text: "Phil Ross"
-      icon: picture.jpeg
-      iconHeight: 18
+  author: "Phil Ross"
+  subtitle: "Protein engineering, structural immunology, and creative side quests in science."
+  description: "Personal website of Phil Ross — research, papers, writing, books, photos, and creative science."
+  links:
+    - name: "Publications"
+      url: "https://scholar.google.com/citations?user=cairIiQAAAAJ&hl=en"
+    - name: "Github"
+      url: "https://github.com/philippzross"
+    - name: "LinkedIn"
+      url: "https://www.linkedin.com/in/philippross/"
+    - name: "Twitter"
+      url: "https://x.com/philippzross"
+    - name: "Bsky"
+      url: "https://bsky.app/profile/philippzross.com"
 
 markup:
-    goldmark:
-        renderer:
-            unsafe: true
-    highlight:
-        guessSyntax: true
-        style: autumn 
-    tableOfContents:
-        endLevel: 2
-        ordered: false
-        startLevel: 2
+  goldmark:
+    parser:
+      wrapStandAloneImageWithinParagraph: false
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false

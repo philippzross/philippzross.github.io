@@ -3,3 +3,5 @@ old
 .hugo_build.lock
 .Rproj.user
 .Rhistory
+public/
+resources/
