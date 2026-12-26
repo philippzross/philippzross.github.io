@@ -13,15 +13,13 @@ Pushes to `main` automatically deploy to `https://www.philippzross.com` via GitH
 2. **Never push directly to `main`.** Commit changes on your feature branch.
 3. **Push and open a Pull Request** targeting `main` when ready for review, then manually merge the PR on GitHub.
 
-## Local Preview
+## Local Preview & Verification
 
-- Preview the currently selected theme in `config.yml`:
+- Preview locally:
   ```bash
-  hugo server -D
+  hugo server -D --bind 127.0.0.1 --port 1313 --baseURL http://localhost:1313/
   ```
-- Build and preview all 10 minimalist design explorations together:
+- Verify the production build and internal links:
   ```bash
-  ./scripts/build-showcase.sh
-  python3 -m http.server -d .showcase 8080
+  python3 scripts/verify-site.py
   ```
-  Then open `http://localhost:8080` in your browser.

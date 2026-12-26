@@ -1,32 +1,31 @@
 # Personal Website — Phil Ross
 
-Minimalist personal website powered by plain Markdown files under `content/` and Hugo static templates.
+Minimalist personal website powered by plain Markdown files under `content/` and the custom `studio-notes` Hugo theme.
 
 ## Sections
 
 - `content/_index.md` — Home
+- `content/writing/` — Writing (index + individual Markdown essays)
 - `content/research/_index.md` — Research
 - `content/papers/_index.md` — Papers
-- `content/writing/` — Writing (index + individual Markdown essays)
 - `content/books/_index.md` — Books
 - `content/photos/_index.md` — Photos
 - `content/other/_index.md` — Other
 
-Site navigation and external links (`LinkedIn`, `Twitter`, `Bluesky`, `GitHub`, `Google Scholar`) are configured in `config.yml`.
+Site navigation and footer links (`Publications`, `Github`, `LinkedIn`, `Twitter`, `Bsky`) are configured in `config.yml`.
 
-## Preview All 10 Minimalist Designs Locally
+## Local Preview
 
 ```bash
-./scripts/build-showcase.sh
-python3 -m http.server -d .showcase 8080
+hugo server -D --bind 127.0.0.1 --port 1313 --baseURL http://localhost:1313/
 ```
 
-Then open `http://localhost:8080` to compare all 10 themes side-by-side or explore any design full-screen (press `[` and `]` to cycle designs while staying on the same page).
+Then open `http://localhost:1313/` in your browser (if working on a remote machine, forward port `1313` over SSH with `ssh -N -L 1313:localhost:1313 <user>@<host>`).
 
-## Preview a Single Theme
+## Verify Production Build
 
 ```bash
-hugo server --theme design-01-celine-editorial
+python3 scripts/verify-site.py
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the Git branch and Pull Request workflow.

@@ -1,20 +1,20 @@
 baseURL: "https://www.philippzross.com/"
 title: "Phil Ross"
-theme: "design-01-celine-editorial"
+theme: "studio-notes"
 
 enableRobotsTXT: true
 disableKinds: ["taxonomy", "term"]
 
 menu:
   main:
-    - name: "Research"
-      url: "research/"
-      weight: 1
-    - name: "Papers"
-      url: "papers/"
-      weight: 2
     - name: "Writing"
       url: "writing/"
+      weight: 1
+    - name: "Research"
+      url: "research/"
+      weight: 2
+    - name: "Papers"
+      url: "papers/"
       weight: 3
     - name: "Books"
       url: "books/"
@@ -30,18 +30,17 @@ params:
   author: "Phil Ross"
   subtitle: "Protein engineering, structural immunology, and creative side quests in science."
   description: "Personal website of Phil Ross — research, papers, writing, books, photos, and creative science."
-  # Replace the placeholder URLs below whenever you're ready to connect each profile.
   links:
-    - name: "LinkedIn"
-      url: "https://www.linkedin.com/in/placeholder"
-    - name: "Twitter"
-      url: "https://x.com/placeholder"
-    - name: "Bluesky"
-      url: "https://bsky.app/profile/placeholder"
-    - name: "GitHub"
-      url: "https://github.com/placeholder"
-    - name: "Google Scholar"
+    - name: "Publications"
       url: "https://scholar.google.com/citations?user=cairIiQAAAAJ&hl=en"
+    - name: "Github"
+      url: "https://github.com/philippzross"
+    - name: "LinkedIn"
+      url: "https://www.linkedin.com/in/philippross/"
+    - name: "Twitter"
+      url: "https://x.com/philippzross"
+    - name: "Bsky"
+      url: "https://bsky.app/profile/philippzross.com"
 
 markup:
   goldmark:
