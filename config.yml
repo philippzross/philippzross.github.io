@@ -47,3 +47,7 @@ markup:
       unsafe: true
   highlight:
     noClasses: false
+
+caches:
+  images:
+    dir: :cacheDir/images
