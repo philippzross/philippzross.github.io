@@ -1,6 +1,6 @@
 ---
 title: "Writing"
-description: "Essays, research notes, and small visual experiments."
+description: "Just writing to think."
 ---
 
-Short essays, research notes, and occasional detours into visual clarity and the creative side of science.
+Writing helps me think. Here's a collection of stuff I think about sometimes.

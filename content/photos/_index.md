@@ -1,10 +1,6 @@
 ---
 title: "Photos"
-description: "Visual studies, science imagery, and photographs."
+description: "Some photos I have taken or wish I had taken"
 ---
 
-A small visual archive—occasional photographs, reworked scientific figures, and visual curiosities.
-
-![Original diffraction frame](/D5-original.png "Diffraction study I — original detector image.")
-
-![Modified circular diffraction frame](/D5-modified.png "Diffraction study II — circular reframing.")
+I have been known to try taking cool photos.

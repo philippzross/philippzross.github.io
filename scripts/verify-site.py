@@ -13,16 +13,27 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 REQUIRED_PAGES = [
     "index.html",
     "writing/index.html",
-    "writing/recreating-scientific-figures/index.html",
-    "writing/notes-on-the-creative-side-of-science/index.html",
+    "writing/writing-to-think/index.html",
     "research/index.html",
-    "papers/index.html",
-    "books/index.html",
+    "research/methane/index.html",
+    "research/cytokines/index.html",
+    "research/thesis/index.html",
+    "research/new-genes/index.html",
+    "research/plasmodium/index.html",
+    "reads/index.html",
     "photos/index.html",
     "other/index.html",
 ]
 
-EXPECTED_NAV_ORDER = ["Writing", "Research", "Papers", "Books", "Photos", "Other"]
+EXPECTED_NAV_ORDER = ["Writing", "Research", "Reads", "Photos", "Other"]
+
+EXPECTED_RESEARCH_ORDER = [
+    "/research/methane/",
+    "/research/cytokines/",
+    "/research/thesis/",
+    "/research/new-genes/",
+    "/research/plasmodium/",
+]
 
 EXPECTED_FOOTER_LINKS = [
     ("Publications", "https://scholar.google.com/citations?user=cairIiQAAAAJ&hl=en"),
@@ -73,7 +84,11 @@ def main() -> int:
         # 2. Check nav order, RECENT margin label, and colophon footer links on homepage
         home_html = (prod_out / "index.html").read_text(encoding="utf-8")
 
-        nav_match = re.search(r'<nav class=nb-nav[^>]*>(.*?)</nav>|<nav class="nb-nav"[^>]*>(.*?)</nav>', home_html, flags=re.S)
+        nav_match = re.search(
+            r'<nav class=nb-nav[^>]*>(.*?)</nav>|<nav class="nb-nav"[^>]*>(.*?)</nav>',
+            home_html,
+            flags=re.S,
+        )
         if not nav_match:
             errors.append("Could not find .nb-nav element in index.html")
         else:
@@ -90,7 +105,11 @@ def main() -> int:
         if "colophon-ornament" not in home_html or "✦" not in home_html:
             errors.append("Expected colophon ornament '✦' missing from footer")
 
-        footer_match = re.search(r'<nav class=colophon-links[^>]*>(.*?)</nav>|<nav class="colophon-links"[^>]*>(.*?)</nav>', home_html, flags=re.S)
+        footer_match = re.search(
+            r'<nav class=colophon-links[^>]*>(.*?)</nav>|<nav class="colophon-links"[^>]*>(.*?)</nav>',
+            home_html,
+            flags=re.S,
+        )
         if not footer_match:
             errors.append("Could not find .colophon-links element in index.html")
         else:
@@ -102,9 +121,22 @@ def main() -> int:
                 href = (href_m.group(1) or href_m.group(2)) if href_m else ""
                 found_links.append((label, href.replace("&amp;", "&")))
             if found_links != EXPECTED_FOOTER_LINKS:
-                errors.append(f"Footer links mismatch:\n  expected: {EXPECTED_FOOTER_LINKS}\n  got:      {found_links}")
+                errors.append(
+                    f"Footer links mismatch:\n  expected: {EXPECTED_FOOTER_LINKS}\n  got:      {found_links}"
+                )
 
-        # 3. Verify all internal href/src resolve to existing built files
+        # 3. Check Research section ordering and absence of duplicate headings
+        research_html = (prod_out / "research/index.html").read_text(encoding="utf-8")
+        if "<h3" in research_html:
+            errors.append("Unexpected duplicate <h3> headings found in research/index.html")
+        research_hrefs = re.findall(r'href=(?:"(/research/[^"]+)"|(/research/[^\s>]+))', research_html)
+        research_list = [a or b for a, b in research_hrefs if (a or b) != "/research/"]
+        if research_list != EXPECTED_RESEARCH_ORDER:
+            errors.append(
+                f"Research order mismatch:\n  expected: {EXPECTED_RESEARCH_ORDER}\n  got:      {research_list}"
+            )
+
+        # 4. Verify all internal href/src resolve to existing built files
         for html_file in prod_out.rglob("*.html"):
             content = html_file.read_text(encoding="utf-8")
             for m in re.finditer(r'(?:href|src)=(?:"(/[^"]*)"|(/[^\s>]+))', content):
@@ -129,7 +161,7 @@ def _report(errors: list[str]) -> int:
         for err in errors:
             print("  -", err)
         return 1
-    print("ALL CHECKS PASSED: production build, nav order, footer links, and internal links verified.")
+    print("ALL CHECKS PASSED: production build, nav order, research order, footer links, and internal links verified.")
     return 0
 
 

@@ -13,23 +13,20 @@ menu:
     - name: "Research"
       url: "research/"
       weight: 2
-    - name: "Papers"
-      url: "papers/"
+    - name: "Reads"
+      url: "reads/"
       weight: 3
-    - name: "Books"
-      url: "books/"
-      weight: 4
     - name: "Photos"
       url: "photos/"
-      weight: 5
+      weight: 4
     - name: "Other"
       url: "other/"
-      weight: 6
+      weight: 5
 
 params:
   author: "Phil Ross"
-  subtitle: "Protein engineering, structural immunology, and creative side quests in science."
-  description: "Personal website of Phil Ross — research, papers, writing, books, photos, and creative science."
+  subtitle: "My personal website"
+  description: "My personal website"
   links:
     - name: "Publications"
       url: "https://scholar.google.com/citations?user=cairIiQAAAAJ&hl=en"
