@@ -7,7 +7,6 @@ weight: 3
 
 ## Under construction
 
-
 ---
 
 As a graduate student in the [Adams Lab](https://ejadamslab.bsd.uchicago.edu/), I worked mainly on two proteins that play important roles in the innate and adaptive immune response: the [archaic HLA-B*73:01](https://pubmed.ncbi.nlm.nih.gov/21868630/) and the non-classical [HLA-F](https://pubmed.ncbi.nlm.nih.gov/28636952/). Both molecules serve as ligands for the germline-encoded, polymorphic [Killer-immunoglobulin-like receptors (KIRs)](https://www.annualreviews.org/doi/abs/10.1146/annurev-immunol-042617-053149), but how this occurs and the consequences thereof were unclear when I began my work.

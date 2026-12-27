@@ -7,4 +7,6 @@ weight: 1
 
 ## Under construction
 
+---
+
 I work at [ArkeaBio](https://www.arkeabio.com/).

@@ -21,11 +21,12 @@ REQUIRED_PAGES = [
     "research/new-genes/index.html",
     "research/plasmodium/index.html",
     "reads/index.html",
+    "questions/index.html",
     "photos/index.html",
     "other/index.html",
 ]
 
-EXPECTED_NAV_ORDER = ["Writing", "Research", "Reads", "Photos", "Other"]
+EXPECTED_NAV_ORDER = ["Writing", "Research", "Reads", "Questions", "Photos", "Other"]
 
 EXPECTED_RESEARCH_ORDER = [
     "/research/methane/",

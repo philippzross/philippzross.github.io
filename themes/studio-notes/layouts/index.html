@@ -1,14 +1,7 @@
 {{ define "main" }}
-  <div class="margin-layout">
-    <div class="margin-note">ABOUT</div>
-    <div class="prose">
-      {{ .Content }}
-    </div>
-  </div>
-
   {{ $writing := where site.RegularPages "Section" "writing" }}
   {{ if $writing }}
-  <div class="margin-layout entries-block">
+  <div class="margin-layout">
     <div class="margin-note">RECENT</div>
     <ul class="nb-list">
       {{ range first 5 $writing }}
